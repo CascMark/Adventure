@@ -35,6 +35,14 @@ class Engine:
             print("\n")
 
 
+    def move(self, command : str):
+        if command in self.current_world.exits:
+            self.current_world = self.current_world.exits[command]
+            self.current_world.show_world_description()
+        else:
+            print("You can't go that way\n")
+
+
     def game_loop(self): #We will use this later to define the main game loop
 
         while self.is_running:
