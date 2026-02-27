@@ -3,6 +3,8 @@
 from src.worlds.world_base import World_Base
 from src.item import Item
 from src.character import Character
+from rich.console import Console
+console = Console()
 
 class Tutorial(World_Base): #This is inheritance, it says that Tutorial is a world
 
@@ -11,6 +13,7 @@ class Tutorial(World_Base): #This is inheritance, it says that Tutorial is a wor
         self.items_in_world.append(Item("Wooden Sword", 10, "Just a wooden sword..."))
         self.enemies.append(Character("Goblin", 20, "enemy", "I will slaughter you!!!"))
         self.npcs.append(Character("Knight", 100, "friendly", "Hello boy, keep your eyes open!!!"))
+        self.tutorial_status = 1
 
     def start_tutorial(self, name : str):
 
@@ -46,10 +49,23 @@ class Tutorial(World_Base): #This is inheritance, it says that Tutorial is a wor
         'interact Knight' (Make sure to use the exact name you find in the description!!!)
         """)
 
-        command = input(">  ").lower().strip().split()
+    def progress_tutorial(self, action_done: str):
+        if self.tutorial_status == 1 and action_done == "interact":
+            self.tutorial_status = 2
 
+            console.print("\n[bold green]Well done, you successfully interacted with the knight![/bold green]\n")
+            print(
+                f"""
+Now let's move to the second action:
 
+2) PICK:
 
+        In this room there is a Wooden Sword on the ground.
+        Try to pick it up by typing:
+        'pick Wooden Sword'
+        
+        
+        """)
 
 
 

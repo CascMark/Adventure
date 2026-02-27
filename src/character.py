@@ -1,6 +1,8 @@
 """Class used for describing the entity "characher" """
 
 from src.item import Item
+from rich.console import Console
+console = Console()
 
 class Character:
 
@@ -28,7 +30,10 @@ class Character:
         print(f"{item_name} has been removed from inventory")
 
     def show_description(self):
-        print(f"{self.description}")
+        if self.status == "friendly":
+            console.print(f"[blue]{self.description}[/blue]")
+        else:
+            console.print(f"[red]{self.description}[/red]")
 
     def show_inventory(self):
         if self.status == "main":
