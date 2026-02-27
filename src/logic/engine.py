@@ -14,6 +14,8 @@ class Engine:
         self.is_running = True
 
     def setup(self):
+
+
         main_ch_name = input("Insert your name: ")
         self.main_ch = Character(main_ch_name, 100, "main")
 
@@ -24,14 +26,8 @@ class Engine:
         print("\n")
         if(answ == "y"):
             self.current_world = Tutorial("°._-' THE BEGINNING '-_.°", "In this world you will learn how everything works!")
-            hallway = World_Base("|- The hallway -|", "Just long wide corridoor...")
-
-            self.current_world.exits = { "n" : hallway } #This is use as a setup for possible moves from the first room
-
-            hallway.exits = { "s" : self.current_world }
-
             self.current_world.show_world_description()
-            self.current_world.start_tutorial()
+            self.current_world.start_tutorial(self.main_ch.name)
             print("\n")
 
 
@@ -41,6 +37,12 @@ class Engine:
             self.current_world.show_world_description()
         else:
             print("You can't go that way\n")
+
+    def interaction(self, command : str, entity : Character):
+        if entity.status == "friendly":
+            entity.show_description()
+        if entity.status == "enemy":
+            print(f"Are you sure you want to fight: {entity.name} ?  (y/n)")
 
 
     def game_loop(self): #We will use this later to define the main game loop
