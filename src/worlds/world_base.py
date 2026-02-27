@@ -6,6 +6,9 @@ class World_Base:
         self.world_name = world_name
         self.description = description
         self.exits = {} #This is a dictionary, we will use it has a "map" of the main locations reachable / actions executable
+        self.items_in_world = []
+        self.enemies = []
+        self.npcs = []
 
     def __repr__(self):
         return f"This is {self.world_name} 's world!"

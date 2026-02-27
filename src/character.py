@@ -5,10 +5,11 @@ from src.item import Item
 class Character:
 
     #Class constructor
-    def __init__(self, name : str, health : int , status : str):
+    def __init__(self, name : str, health : int , status : str, description : str):
         self.name = name #Defines character's name
         self.health = health #Defines character's health
         self.status = status #Defines character's status (enemy/friendly or the main character)
+        self.description = description #Defines character's description
         self.inventory = [] #Defines character's inventory
         self.skills = [] #Defines character's skills
 
@@ -25,6 +26,9 @@ class Character:
     def remove_item(self, item_name : Item):
         self.inventory.pop(item_name)
         print(f"{item_name} has been removed from inventory")
+
+    def show_description(self):
+        print(f"{self.description}")
 
     def show_inventory(self):
         if self.status == "main":
